@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculateur BMI </title>
+    <style>body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+
+    background-color: darkgrey;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('image_4327cb.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.4;
+    z-index: -1;
+}
+
+.box {
+
+    background-color: #333333;
+    color: white;
+    width: 300px;
+    padding: 30px;
+
+    border: 3px solid orange;
+    border-radius: 15px;
+    text-align: center;
+}
+
+input {
+    padding: 10px;
+    width: 85%;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid grey;
+}
+
+button {
+    padding: 12px 25px;
+
+    background-color: orange;
+    color: black;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: darkorange;
+}
+
+#score {
+    font-size: 45px;
+    color: orange;
+    margin: 15px 0;
+}
+
+#message {
+    font-weight: bold;
+    color: white;
+}</style>
+</head>
+<body>
+    <script>
+        function calculer() {
+    // Nakhdo l-arqam men l-inputs
+    var p = document.getElementById("poids").value;
+    var t = document.getElementById("taille").value;
+
+    // Ila kanu l-khanyat khawyin
+    if (p == "" || t == "") {
+        alert("Please enter numbers!");
+        return;
+    }
+
+    // Taille men cm l meter
+    var t_m = t / 100;
+    
+    // Mo3adala dyal BMI
+    var res = p / (t_m * t_m);
+    
+    // Khalli ghir raqm wahed wra l-fassila
+    var final_res = res.toFixed(1);
+
+    // Biyyen l-score
+    document.getElementById("score").innerHTML = final_res;
+
+    // Chouf l-7ala dyal l-wazn
+    if (final_res < 18.5) {
+        document.getElementById("message").innerHTML = "Maigre";
+        document.getElementById("message").style.color = "orange";
+    } 
+    else if (final_res < 25) {
+        document.getElementById("message").innerHTML = "Normal";
+        document.getElementById("message").style.color = "green";
+    } 
+    else {
+        document.getElementById("message").innerHTML = "Surpoids";
+        document.getElementById("message").style.color = "red";
+    }
+}
+    </script>
+
+    <div class="box">
+        <h1>Calculateur BMI</h1>
+        
+        <p>Poids (kg):</p>
+        <input type="number" id="poids">
+
+        <p>Taille (cm):</p>
+        <input type="number" id="taille">
+
+        <br><br>
+        <button onclick="calculer()">Calculer</button>
+
+        <div class="resultat">
+            <h2 id="score">0.0</h2>
+            <p id="message">Entrez vos infos</p>
+        </div>
+
+        <p>Réalisé par:Joumana El Kettani</p>
+    </div>
+
+</body>
+</html>
